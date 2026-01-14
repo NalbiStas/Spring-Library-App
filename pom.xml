@@ -9,7 +9,7 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>se.lexicon</groupId>
-    <artifactId>SprinLibraryApp</artifactId>
+    <artifactId>SpringLibraryApp</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>SprinLibraryApp</name>
     <description>SprinLibraryApp</description>
