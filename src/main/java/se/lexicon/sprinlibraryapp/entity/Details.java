@@ -20,7 +20,6 @@ public class Details {
     public Details() {
     }
 
-    // getters & setters
 
     public Integer getId() {
         return id;

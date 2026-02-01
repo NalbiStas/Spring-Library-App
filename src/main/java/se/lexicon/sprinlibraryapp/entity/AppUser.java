@@ -56,7 +56,7 @@ public class AppUser {
     public void setDetails(Details details) {
         this.details = details;
         if (details != null) {
-            details.setAppUser(this); // keeps both sides in sync
+            details.setAppUser(this);
         }
     }
 }
