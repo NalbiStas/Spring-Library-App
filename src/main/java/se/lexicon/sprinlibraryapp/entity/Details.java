@@ -1,6 +1,6 @@
 package se.lexicon.sprinlibraryapp.entity;
-import jakarta.persistence.*;
 
+import jakarta.persistence.*;
 
 @Entity
 public class Details {
@@ -17,29 +17,40 @@ public class Details {
     @OneToOne(mappedBy = "details")
     private AppUser appUser;
 
+    public Details() {
+    }
+
     // getters & setters
 
     public Integer getId() {
         return id;
     }
 
-    public String getEmail() {
-        return email;
-    }
-
-    public String getName() {
-        return name;
-    }
-
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public String getEmail() {
+        return email;
     }
 
     public void setEmail(String email) {
         this.email = email;
     }
 
+    public String getName() {
+        return name;
+    }
+
     public void setName(String name) {
         this.name = name;
+    }
+
+    public AppUser getAppUser() {
+        return appUser;
+    }
+
+    public void setAppUser(AppUser appUser) {
+        this.appUser = appUser;
     }
 }
