@@ -1,7 +1,10 @@
 package se.lexicon.sprinlibraryapp.entity;
 
 import jakarta.persistence.*;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class AppUser {
@@ -20,10 +23,11 @@ public class AppUser {
     @JoinColumn(name = "details_id")
     private Details details;
 
+    @OneToMany(mappedBy = "borrower", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<BookLoan> loans = new ArrayList<>();
+
     public AppUser() {
     }
-
-    // getters & setters
 
     public Integer getId() {
         return id;
@@ -59,4 +63,51 @@ public class AppUser {
             details.setAppUser(this);
         }
     }
+
+    public List<BookLoan> getLoans() {
+        return loans;
+    }
+
+    public void addLoan(BookLoan loan) {
+        if (loan == null) return;
+        loans.add(loan);
+        loan.setBorrower(this);
+    }
+
+    public void removeLoan(BookLoan loan) {
+        if (loan == null) return;
+        loans.remove(loan);
+        loan.setBorrower(null);
+    }
+
+    // ---------- OPTIONAL PART 5 ----------
+    public BookLoan lendBook(Book book) {
+        if (book == null)
+            throw new IllegalArgumentException("Book cannot be null");
+
+        if (!book.isAvailable())
+            throw new IllegalStateException("Book is not available");
+
+        LocalDate loanDate = LocalDate.now();
+        LocalDate dueDate = loanDate.plusDays(book.getMaxLoanDays());
+
+        BookLoan loan = new BookLoan(loanDate, dueDate, this, book);
+
+        book.setAvailable(false);
+        addLoan(loan);
+
+        return loan;
+    }
+
+    public void returnLoan(BookLoan loan) {
+        if (loan == null) return;
+
+        loan.setReturned(true);
+
+        if (loan.getBook() != null) {
+            loan.getBook().setAvailable(true);
+        }
+    }
 }
+
+
